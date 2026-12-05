@@ -5,8 +5,10 @@ import XCTest
 
 final class TestVectorTests: XCTestCase {
     private func load(_ name: String) throws -> [String: Any] {
-        let root = URL(fileURLWithPath: #filePath).deletingLastPathComponent().deletingLastPathComponent().deletingLastPathComponent()
-        let data = try Data(contentsOf: root.appendingPathComponent("doc/test-vectors/\(name).json"))
+        let url = try XCTUnwrap(Bundle(for: Self.self).url(
+            forResource: name, withExtension: "json", subdirectory: "test-vectors"
+        ))
+        let data = try Data(contentsOf: url)
         return try XCTUnwrap(JSONSerialization.jsonObject(with: data) as? [String: Any])
     }
 

@@ -2,7 +2,7 @@ import SwiftUI
 import Observation
 
 /// iPhone / iPad 版的 App 模型。页面只读它、调它，不各自保存一份播放或下载状态。
-/// 两端共用的部分（数据库、目录同步、播放入口、进度和收藏）在 AppCore（ios/Shared/App），这里转一层，页面照旧用 model.xxx；
+/// 两端共用的部分（数据库、目录同步、播放入口、进度和收藏）在 AppCore（Shared/App），这里转一层，页面照旧用 model.xxx；
 /// 这里自己管的是 iPhone 才有的：下载、另存封面、检查更新、导航、播放页、简介弹窗、搜索框。
 @MainActor
 @Observable
