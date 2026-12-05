@@ -331,6 +331,49 @@ final class RaceTests: XCTestCase {
     }
 }
 
+@MainActor
+final class CoverConnectivityTests: XCTestCase {
+    func testFailureBeforeFirstPathWaitsForOfflineThenOnline() async {
+        let network = Connectivity(monitor: nil)
+        let start = network.pathState
+        let result = Task { await network.shouldRetryCover(since: start) }
+        await Task.yield()
+        network.update(connected: false)
+        network.update(connected: true)
+        let retries = await result.value
+        XCTAssertTrue(retries)
+    }
+
+    func testFirstOnlinePathDoesNotRetryAnOrdinaryFailure() async {
+        let network = Connectivity(monitor: nil)
+        let start = network.pathState
+        network.update(connected: true)
+        let retries = await network.shouldRetryCover(since: start)
+        XCTAssertFalse(retries)
+    }
+
+    func testReconnectDuringRequestIsRemembered() async {
+        let network = Connectivity(monitor: nil)
+        network.update(connected: true)
+        let start = network.pathState
+        network.update(connected: false)
+        network.update(connected: true)
+        let retries = await network.shouldRetryCover(since: start)
+        XCTAssertTrue(retries)
+    }
+
+    func testLeavingWhileWaitingCancelsRetry() async {
+        let network = Connectivity(monitor: nil)
+        network.update(connected: false)
+        let start = network.pathState
+        let result = Task { await network.shouldRetryCover(since: start) }
+        await Task.yield()
+        result.cancel()
+        let retries = await result.value
+        XCTAssertFalse(retries)
+    }
+}
+
 final class ImageLoaderTests: XCTestCase {
     /// 有本地封面时取过一次，同步查内存要能命中（不再每次进页面重新读文件、解码）
     func testLocalCoverHitsMemory() async throws {

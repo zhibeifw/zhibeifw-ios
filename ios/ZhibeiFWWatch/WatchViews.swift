@@ -335,7 +335,7 @@ struct WatchArtwork: View {
             if loadedKey == key, image != nil { return }
             if loadedKey != key { image = nil }
             let file = core.files.coverFile(seriesId: id)
-            let loaded = await ImageLoader.shared.load(
+            let loaded = await ImageLoader.shared.loadVisibleCover(
                 path.isEmpty ? "local:" + id : path,
                 maxPixel: requestedPx, localFile: file)
             guard !Task.isCancelled else { return }
