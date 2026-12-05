@@ -57,7 +57,7 @@ struct WatchSettingsView: View {
             } footer: {
                 VStack {
                     Text("智悲佛网")
-                    Text("版本 \(AppInfo.version)")
+                    Text(AppInfo.aboutVersion)
                 }
                 .font(.footnote)
                 .foregroundStyle(.secondary)

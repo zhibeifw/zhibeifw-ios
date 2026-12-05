@@ -36,7 +36,7 @@ struct AboutView: View {
     private var footer: some View {
         VStack(spacing: CP.About.footerGap) {
             Text("智悲佛网").zFont(S.caption).foregroundStyle(C.labelSecondary)
-            Text("版本 " + AppInfo.version).zFont(S.caption).foregroundStyle(C.labelTertiary)
+            Text(AppInfo.aboutVersion).zFont(S.caption).foregroundStyle(C.labelTertiary)
         }
     }
 
